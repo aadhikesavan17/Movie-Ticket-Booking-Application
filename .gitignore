@@ -1,0 +1,28 @@
+# Java / Maven / Eclipse
+target/
+.settings/
+.classpath
+.project
+*.jar
+*.class
+
+# Frontend / Node.js
+node_modules/
+dist/
+build/
+.vite/
+
+# Python / RAG
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+chroma_db/
+faiss_index/
+
+# Environment & OS
+.env
+.env.local
+.DS_Store
+Thumbs.db

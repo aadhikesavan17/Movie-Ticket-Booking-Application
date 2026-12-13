@@ -1,0 +1,170 @@
+.seat-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  text-align: center;
+}
+
+.show-summary-card {
+  background-color: #16161e;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.show-summary-card h1 {
+  margin: 0 0 0.45rem;
+  font-size: 1.65rem;
+  color: #ffffff;
+}
+
+.screen-indicator {
+  margin: 0 auto 2.25rem;
+  width: 78%;
+  padding: 0.55rem;
+  background: linear-gradient(180deg, rgba(255, 68, 68, 0.35), transparent);
+  border-top: 3px solid #ff4444;
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+  color: #fca5a5;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+
+.seat-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.row-label {
+  width: 1.5rem;
+  font-weight: 700;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+.row-seats {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem;
+}
+
+.seat-btn {
+  width: 46px;
+  height: 42px;
+  border-radius: 8px 8px 4px 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+}
+
+.seat-btn.available {
+  background-color: #18181b;
+  border-color: #3f3f46;
+  color: #f3f4f6;
+}
+
+.seat-btn.available:hover {
+  border-color: #22c55e;
+  background-color: #1f2922;
+  transform: translateY(-2px);
+}
+
+.seat-btn.selected {
+  background-color: #22c55e;
+  border-color: #4ade80;
+  color: #052e16;
+}
+
+.seat-btn.booked {
+  background-color: #27272a;
+  border-color: #27272a;
+  color: #71717a;
+  cursor: not-allowed;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+  font-size: 0.88rem;
+  color: #d1d5db;
+}
+
+.seat-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-box.available {
+  background-color: #18181b;
+  border: 1px solid #3f3f46;
+}
+
+.legend-box.selected {
+  background-color: #22c55e;
+}
+
+.legend-box.booked {
+  background-color: #27272a;
+}
+
+.checkout-bar {
+  background-color: #16161e;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 1rem;
+}
+
+.total-price {
+  color: #4ade80;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+}
+
+.confirm-booking-btn {
+  background-color: #ff4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirm-booking-btn:hover:not(:disabled) {
+  background-color: #ef233c;
+}
+
+.confirm-booking-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
