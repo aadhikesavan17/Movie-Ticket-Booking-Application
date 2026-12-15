@@ -17,6 +17,20 @@
 
 ---
 
+| Service | Tech | Port |
+|---|---|---|
+| API Gateway | Spring Cloud Gateway | `8000` |
+| Rate Limiter Service | Spring Boot | `8001` |
+| Movie & Auth Service | Spring Boot | `8002` |
+| Booking Service | Spring Boot | `8003` |
+| RAG Support | FastAPI | `8004` |
+| Frontend | React + Vite | `5173` |
+| MySQL | | `3306` |
+| Redis | | `6379` |
+| Ollama | | `11434` |
+
+---
+
 ## API Endpoints
 
 - `POST /api/auth/register` — Register a new user account
@@ -78,6 +92,7 @@ Edit each service's `application.properties` (or `.env` for the RAG service) if 
 | `REDIS_PORT` | Redis port | `6379` |
 | `JWT_SECRET` | Secret key used to sign JWTs | *(set your own)* |
 | `OLLAMA_URL` | Ollama server address | `http://localhost:11434` |
+
 
 
 ### 4. Pull the local LLM
