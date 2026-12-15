@@ -64,6 +64,21 @@ CREATE DATABASE movie_db;
 CREATE DATABASE booking_db;
 ```
 
+### 3. Set up environment variables
+
+Edit each service's `application.properties` (or `.env` for the RAG service) if needed. The defaults should work for a local setup.
+
+| Variable | Description | Default |
+|---|---|---|
+| `GATEWAY_PORT` | Port for the API Gateway | `8000` |
+| `DB_URL` | MySQL connection URL | `jdbc:mysql://localhost:3306/<db_name>` |
+| `DB_USER` | MySQL username | `root` |
+| `DB_PASS` | MySQL password | *(your password)* |
+| `REDIS_HOST` | Redis host | `localhost` |
+| `REDIS_PORT` | Redis port | `6379` |
+| `JWT_SECRET` | Secret key used to sign JWTs | *(set your own)* |
+| `OLLAMA_URL` | Ollama server address | `http://localhost:11434` |
+
 
 
 
