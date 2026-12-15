@@ -26,3 +26,44 @@
 - `POST /api/bookings` — Atomically lock and confirm a seat reservation
 - `GET /api/bookings/{bookingId}` — Fetch booking confirmation details
 - `POST /api/support/ask` — Query booking and cancellation policies via RAG AI support
+
+---
+
+# Local Development Setup
+
+## Prerequisites
+
+- Java 17+, Spring Boot 4+ & Maven
+- Node.js 18+ & npm (React + Vite)
+- Python 3.10+ & Ollama
+- MySQL 8.0+ & Redis 7.0+ (Local installation)
+- Docker & Docker Compose (for containerized / AWS EC2 deployment)
+
+## Installation
+
+### 1. Install and start Redis
+
+```bash
+# macOS
+brew install redis
+brew services start redis
+
+# Ubuntu / Debian
+sudo apt install redis-server
+sudo systemctl start redis
+
+# OR run it directly
+redis-server
+```
+
+### 2. Set up MySQL
+
+```sql
+CREATE DATABASE auth_db;
+CREATE DATABASE movie_db;
+CREATE DATABASE booking_db;
+```
+
+
+
+
