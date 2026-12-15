@@ -14,3 +14,15 @@
 <p align="center">
   <img width="100%" alt="System architecture: cache hit and miss flow" src="https://github.com/user-attachments/assets/d8959610-6a31-42ad-8c2b-4c6512c01c77" />
 </p>
+
+---
+
+## API Endpoints
+
+- `POST /api/auth/register` — Register a new user account
+- `POST /api/auth/login` — Authenticate credentials and issue JWT
+- `GET /api/movies` — Fetch cached movie catalog and show listings
+- `GET /api/shows/{showId}/seats` — Retrieve real-time seat availability for a show
+- `POST /api/bookings` — Atomically lock and confirm a seat reservation
+- `GET /api/bookings/{bookingId}` — Fetch booking confirmation details
+- `POST /api/support/ask` — Query booking and cancellation policies via RAG AI support
