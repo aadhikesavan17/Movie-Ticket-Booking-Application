@@ -109,7 +109,7 @@ cd api-gateway && mvn spring-boot:run
 ```bash
 cd rag-support
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8001
+uvicorn main:app --reload --port 8004
 ```
 
 ### 7. Run the frontend
