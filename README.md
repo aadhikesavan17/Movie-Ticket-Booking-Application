@@ -7,6 +7,8 @@
 - **RAG & AI:** Python, FastAPI, Uvicorn, Vector Database, Ollama (Local LLM)
 - **Testing & Benchmarking:** ApacheBench (`ab`), Postman, `curl`
 
+---
+
 ## System Architecture
 
 <p align="center">
