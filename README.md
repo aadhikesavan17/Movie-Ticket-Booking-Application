@@ -80,5 +80,73 @@ Edit each service's `application.properties` (or `.env` for the RAG service) if 
 | `OLLAMA_URL` | Ollama server address | `http://localhost:11434` |
 
 
+### 4. Pull the local LLM
+
+```bash
+ollama pull llama3
+```
+
+### 5. Run the backend services
+
+Start each service in its own terminal:
+
+```bash
+# Auth Service
+cd auth-service && mvn spring-boot:run
+
+# Movie Service
+cd movie-service && mvn spring-boot:run
+
+# Booking Service
+cd booking-service && mvn spring-boot:run
+
+# API Gateway
+cd api-gateway && mvn spring-boot:run
+```
+
+### 6. Run the RAG support service
+
+```bash
+cd rag-support
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8001
+```
+
+### 7. Run the frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The API will be available at `http://localhost:8000`, and the frontend at `http://localhost:5173`.
+
+---
+
+## API Endpoints
+
+All requests go through the gateway at `http://localhost:8000`. Protected routes need the header `Authorization: Bearer <token>`.
+
+**Auth**
+- `POST /api/auth/register` - Register a new user
+- `POST /api/auth/login` - Log in and receive a JWT
+
+**Movies** (cached in Redis)
+- `GET /api/movies` - List all movies
+- `GET /api/movies/:id` - Get movie details
+- `POST /api/movies` - Add a movie
+- `PUT /api/movies/:id` - Update a movie
+- `DELETE /api/movies/:id` - Delete a movie
+
+**Bookings** (seat locking with Redis + Lua)
+- `POST /api/bookings` - Book seats
+- `GET /api/bookings/:id` - Get a booking
+- `DELETE /api/bookings/:id` - Cancel a booking
+
+**AI Support**
+- `POST /api/support/ask` - Ask the RAG assistant a question
+
+---
 
 
