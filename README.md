@@ -40,7 +40,6 @@ Different parts of the system make different choices, depending on what a wrong 
 | **Redis cache (cache-aside) for movies** | Faster reads and less load on MySQL | Stale data until the TTL expires or the entry is invalidated |
 | **Redis + Lua for seat locks** | Atomic check-and-lock with no race conditions | Redis becomes a critical dependency for booking |
 | **Lock TTL on seats** | Abandoned bookings free their seats automatically | A slow payment can lose its lock before it finishes |
-| **Sliding-window limiter** | Smoother and fairer than fixed windows | More memory and a bit more Redis work per request |
 | **Stateless JWT at the gateway** | No session store and easy horizontal scaling | A token can't be revoked before it expires |
 | **Separate services with their own databases** | Independent deployment and scaling | More moving parts, and no cross-service transactions |
 | **Local LLM (Ollama) for support** | No API cost and data stays private | Slower and less accurate than hosted models, and needs a capable machine |
