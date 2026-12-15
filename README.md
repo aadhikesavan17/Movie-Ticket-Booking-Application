@@ -17,6 +17,23 @@
 
 ---
 
+## Design Decisions & Trade-offs
+
+### CAP Theorem
+
+Different parts of the system make different choices, depending on what a wrong answer costs.
+
+| Feature | Leans toward | Why |
+|---|---|---|
+| **Seat booking** | **CP** (Consistency over Availability) | Double-booking a seat is worse than a failed request. Seats are locked atomically with Redis + Lua, and the booking is then confirmed in MySQL. If the lock can't be taken, the request is rejected instead of guessed. |
+| **Movie catalog** | **AP** (Availability over Consistency) | Listings are served from the Redis cache. A user may see data up to one TTL old, but the page stays fast and works even if MySQL is slow. |
+| **Rate limiting** | **AP** *(Availability over Consistency)* | If Redis is unreachable the limiter fails open and lets traffic through, so users aren't locked out. Change this to fail closed if you value protection over availability. |
+| **JWT auth** | **AP** | The gateway verifies tokens statelessly, with no database call per request. |
+
+
+---
+## Service port
+
 | Service | Tech | Port |
 |---|---|---|
 | API Gateway | Spring Cloud Gateway | `8000` |
